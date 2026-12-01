@@ -40,6 +40,11 @@ I covered:
 - Fuzzing the login and SQL injection inputs
 - Reading and explaining the alerts ZAP raised
 
+<p align="center"><img src="owasp_zap/Zap_dashboard.png" alt="ZAP dashboard" width="85%"><br><sub><i>ZAP dashboard</i></sub></p>
+<p align="center"><img src="owasp_zap/Zap_Manual_Explore_page.png" alt="Manual Explore page" width="85%"><br><sub><i>Manual Explore page</i></sub></p>
+<p align="center"><img src="owasp_zap/ZAp_learnmore_page.png" alt="ZAP learn more page" width="85%"><br><sub><i>ZAP learn more page</i></sub></p>
+
+
 ## 🧪 Lab setup
 
 | Item | Details |
@@ -56,18 +61,27 @@ I covered:
 <summary><b>1. Automated scan</b></summary>
 
 Ran the Automated Scan against the DVWA URL. ZAP spidered the site and built the Sites tree while the passive scanner checked every response.
+<p align="center"><img src="owasp_zap/Zap_Home_page.png" alt="ZAP home page" width="85%"><br><sub><i>ZAP home page</i></sub></p>
+<p align="center"><img src="owasp_zap/Zap_Automated_scan_page.png" alt="Automated Scan page" width="85%"><br><sub><i>Automated Scan page</i></sub></p>
+<p align="center"><img src="owasp_zap/ZAp_Automation_scan.png" alt="Automated scan running" width="85%"><br><sub><i>Automated scan running</i></sub></p>
+<p align="center"><img src="owasp_zap/History.png" alt="History tab with the captured requests" width="85%"><br><sub><i>History tab with the captured requests</i></sub></p>
+
 </details>
 
 <details>
 <summary><b>2. Active scan</b></summary>
 
 Active scan finished at 100% with **1715 requests** and **89 new alerts**.
+<p align="center"><img src="owasp_zap/Active_Scan.png" alt="Active scan at 100%" width="85%"><br><sub><i>Active scan at 100%</i></sub></p>
+
 </details>
 
 <details>
 <summary><b>3. Intercepting requests</b></summary>
 
 Set a breakpoint on the Brute Force login request, looked at it, edited it and sent it on.
+<p align="center"><img src="owasp_zap/Zaap_intercepting_Proxy.png" alt="Intercepting the Brute Force request" width="85%"><br><sub><i>Intercepting the Brute Force request</i></sub></p>
+
 </details>
 
 <details>
@@ -76,12 +90,23 @@ Set a breakpoint on the Brute Force login request, looked at it, edited it and s
 - **Login fuzzer:** 124 messages, 0 errors. The original request returned `200 OK` and the fuzzed ones returned `302 Found`.
 - **SQL injection fuzzer:** 8 messages, 0 errors. One payload caused a `500 Internal Server Error`.
 - Installed the **FuzzDB Files** add-on for payload lists.
+<p align="center"><img src="owasp_zap/FuzzDB_Files_extension.png" alt="FuzzDB Files add-on" width="85%"><br><sub><i>FuzzDB Files add-on</i></sub></p>
+<p align="center"><img src="owasp_zap/Fuzzing.png" alt="Opening the Fuzzer" width="85%"><br><sub><i>Opening the Fuzzer</i></sub></p>
+<p align="center"><img src="owasp_zap/Fuzzing_target_fields.png" alt="Choosing the field to fuzz" width="85%"><br><sub><i>Choosing the field to fuzz</i></sub></p>
+<p align="center"><img src="owasp_zap/Payloads_type.png" alt="Payload type" width="85%"><br><sub><i>Payload type</i></sub></p>
+<p align="center"><img src="owasp_zap/Fuzzing_payloads.png" alt="Payloads added" width="85%"><br><sub><i>Payloads added</i></sub></p>
+<p align="center"><img src="owasp_zap/Fuzzing_scan.png" alt="Fuzzer running" width="85%"><br><sub><i>Fuzzer running</i></sub></p>
+<p align="center"><img src="owasp_zap/Fuzzing_scan_results.png" alt="Login fuzzer results" width="85%"><br><sub><i>Login fuzzer results</i></sub></p>
+<p align="center"><img src="owasp_zap/SQL_injection.png" alt="SQL injection fuzzer results" width="85%"><br><sub><i>SQL injection fuzzer results</i></sub></p>
+
 </details>
 
 <details>
 <summary><b>5. Reviewing alerts</b></summary>
 
 Went through the Alerts tab, read the risk, evidence and solution for each one, and grouped them by severity.
+<p align="center"><img src="owasp_zap/Alerts.png" alt="Alerts tab" width="85%"><br><sub><i>Alerts tab</i></sub></p>
+
 </details>
 
 ## 📊 Results
@@ -107,7 +132,19 @@ Went through the Alerts tab, read the risk, evidence and solution for each one, 
 | Hidden File Found (`/DVWA/.git/config`, CWE-538) | – |
 | Missing Anti-clickjacking Header | 2 |
 
+
+<p align="center"><img src="owasp_zap/1_Alert.png" alt="CSP header not set" width="85%"><br><sub><i>CSP header not set</i></sub></p>
+
+<p align="center"><img src="owasp_zap/2_Alert.png" alt="Directory browsing" width="85%"><br><sub><i>Directory browsing</i></sub></p>
+
+<p align="center"><img src="owasp_zap/3_Alert.png" alt="HTTP only site" width="85%"><br><sub><i>HTTP only site</i></sub></p>
+
+<p align="center"><img src="owasp_zap/4_Alert.png" alt="Hidden file found (/DVWA/.git/config)" width="85%"><br><sub><i>Hidden file found (/DVWA/.git/config)</i></sub></p>
+
+<p align="center"><img src="owasp_zap/5_Alert.png" alt="Missing anti-clickjacking header" width="85%"><br><sub><i>Missing anti-clickjacking header</i></sub></p>
+
 </details>
+
 
 <details>
 <summary><b>🟡 Low (4)</b></summary>
@@ -119,6 +156,15 @@ Went through the Alerts tab, read the risk, evidence and solution for each one, 
 | Server Leaks Version Information | 5 |
 | X-Content-Type-Options Header Missing | 4 |
 
+
+<p align="center"><img src="owasp_zap/6_Alert.png" alt="Cookie without SameSite attribute" width="85%"><br><sub><i>Cookie without SameSite attribute</i></sub></p>
+
+<p align="center"><img src="owasp_zap/7_Alert.png" alt="In page banner leak" width="85%"><br><sub><i>In page banner leak</i></sub></p>
+
+<p align="center"><img src="owasp_zap/8_Alert.png" alt="Server leaks version information" width="85%"><br><sub><i>Server leaks version information</i></sub></p>
+
+<p align="center"><img src="owasp_zap/9_Alert.png" alt="X-Content-Type-Options header missing" width="85%"><br><sub><i>X-Content-Type-Options header missing</i></sub></p>
+
 </details>
 
 <details>
@@ -129,6 +175,13 @@ Went through the Alerts tab, read the risk, evidence and solution for each one, 
 | Authentication Request Identified | – |
 | Session Management Response Identified | 2 |
 | User Agent Fuzzer | 5 |
+
+
+<p align="center"><img src="owasp_zap/10_Alert.png" alt="Authentication request identified" width="85%"><br><sub><i>Authentication request identified</i></sub></p>
+
+<p align="center"><img src="owasp_zap/11_Alert.png" alt="Session management response identified" width="85%"><br><sub><i>Session management response identified</i></sub></p>
+
+<p align="center"><img src="owasp_zap/12_Alert.png" alt="User agent fuzzer" width="85%"><br><sub><i>User agent fuzzer</i></sub></p>
 
 </details>
 
@@ -147,11 +200,11 @@ Went through the Alerts tab, read the risk, evidence and solution for each one, 
 
 | File | Description |
 |---|---|
-| [`report/OWASP_ZAP_Project_Report.docx`](report/) | Full project report |
-| [`presentation/OWASP_ZAP_Presentation.pptx`](presentation/) | Slides |
-| [`screenshots/`](screenshots/) | Scan, alert and fuzzer screenshots |
+| [`OWASP_ZAP_Project_Report.pdf`](OWASP_ZAP_Project_Report.pdf) | Full project report |
+| [`OWASP_ZAP_Presentation.pptx`](OWASP_ZAP_Presentation.pptx) | Slides |
+| [`dvwa-ZAP-Report-127.0.0.1.html`](dvwa-ZAP-Report-127.0.0.1.html) | HTML report exported from ZAP |
+| [`owasp_zap/`](owasp_zap/) | All screenshots used above |
 
-<!-- Change the folder names above if yours are different. -->
 
 ## ☑️ Project checklist
 
